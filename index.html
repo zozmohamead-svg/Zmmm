@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نموذج الطلاب 📚</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Cairo', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(270deg, #ff5f6d, #ffc371, #47cacc, #6a11cb);
+  background-size: 800% 800%;
+  animation: gradientBG 20s ease infinite;
+}
+
+@keyframes gradientBG {
+  0% {background-position:0% 50%;}
+  50% {background-position:100% 50%;}
+  100% {background-position:0% 50%;}
+}
+
+.container {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 40px 50px;
+  border-radius: 20px;
+  box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+  text-align: center;
+  width: 90%;
+  max-width: 450px;
+}
+
+h2 {
+  color: #0077b6;
+  margin-bottom: 25px;
+}
+
+input, select, button {
+  width: 100%;
+  padding: 14px 15px;
+  margin: 12px 0;
+  border-radius: 10px;
+  border: 1px solid #0077b6;
+  font-size: 16px;
+  box-sizing: border-box;
+  transition: 0.3s;
+}
+
+input:focus, select:focus {
+  border-color: #0096c7;
+  outline: none;
+  box-shadow: 0 0 10px rgba(0, 150, 199, 0.4);
+}
+
+select {
+  color: #555;
+}
+
+button {
+  background-color: #0077b6;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: #0096c7;
+  transform: scale(1.05);
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>نموذج بيانات الطالب</h2>
+
+  <form id="studentForm">
+    <input type="text" id="student_name" placeholder="اكتب اسمك">
+    <select id="group">
+      <option value="" disabled selected>اختر مجموعتك</option>
+      <option value="أجيال">أجيال</option>
+      <option value="وافر">وافر</option>
+      <option value="رزق">رزق</option>
+    </select>
+    <input type="text" id="year" placeholder="إنت في سنة كام؟">
+    <input type="text" id="student_number" placeholder="رقمك">
+    <input type="text" id="parent_number" placeholder="رقم ولي الأمر">
+    <button type="submit">إرسال</button>
+  </form>
+</div>
+
+<script>
+document.getElementById('studentForm').addEventListener('submit', function(e){
+  e.preventDefault();
+
+  const name = document.getElementById('student_name').value.trim();
+  const group = document.getElementById('group').value;
+  const year = document.getElementById('year').value.trim();
+  const studentNum = document.getElementById('student_number').value.trim();
+  const parentNum = document.getElementById('parent_number').value.trim();
+
+  // التحقق من أن كل الحقول ممتلئة
+  if(!name || !group || !year || !studentNum || !parentNum){
+    alert("من فضلك أكمل كل الحقول قبل الإرسال!");
+    return;
+  }
+
+  // التحقق من صحة أرقام الهاتف
+  const phoneRegex = /^[0-9]{7,15}$/;
+  if(!phoneRegex.test(studentNum) || !phoneRegex.test(parentNum)){
+    alert("من فضلك أدخل أرقام صحيحة للطالب وولي الأمر!");
+    return;
+  }
+
+  // الرقم الدولي لاستقبال البيانات
+  const number = "201020151038"; // بدون +0، صيغة مصر الدولية
+  const message = `اسم الطالب: ${name}%0Aالمجموعة: ${group}%0Aالسنة الدراسية: ${year}%0Aرقم الطالب: ${studentNum}%0Aرقم ولي الأمر: ${parentNum}`;
+
+  // تحويل تلقائي لواتساب
+  window.location.href = `https://wa.me/${number}?text=${message}`;
+});
+</script>
+
+</body>
+</html>
